@@ -1,0 +1,653 @@
+/* =====================================================================
+   Q SOLUTIONS — main stylesheet
+   ---------------------------------------------------------------------
+   How this file is organised (search for the ALL-CAPS headings):
+     1. SETTINGS ......... colours, fonts, sizes. Change the look here.
+     2. BASICS ........... page defaults (text, links, headings)
+     3. LAYOUT HELPERS ... container, sections, grid background, frame
+     4. BUTTONS & LABELS
+     5. HEADER
+     6. HERO
+     7. CLIENTS
+     8. SERVICES
+     9. CASE-STUDY CARDS
+    10. TESTIMONIALS
+    11. ABOUT & CONTACT
+    12. CASE-STUDY PAGE
+    13. FOOTER
+    14. PHONES & TABLETS (responsive tweaks)
+   ===================================================================== */
+
+
+/* =====================================================================
+   1. SETTINGS
+   ===================================================================== */
+:root {
+  /* Colours */
+  --color-bg:        #08090b;  /* page background (near black) */
+  --color-bg-alt:    #0d0f12;  /* every other section, slightly lighter */
+  --color-card:      #111418;  /* cards and boxes */
+  --color-text:      #eef2f4;  /* main text (off-white) */
+  --color-muted:     #8b949e;  /* secondary text (grey) */
+  --color-line:      #23282e;  /* thin borders */
+  --color-accent:    #00d2ff;  /* Q SOLUTIONS cyan, from the logo */
+
+  /* Fonts (loaded in fonts.css) */
+  --font-heading: "Syne Variable", "Segoe UI", sans-serif;
+  --font-body:    "IBM Plex Sans Variable", "Segoe UI", sans-serif;
+  --font-mono:    "IBM Plex Mono", Consolas, monospace;
+
+  /* Sizes */
+  --page-width: 72rem;         /* max width of the content */
+  --radius: 10px;              /* rounded corners */
+  --section-space: 6rem;       /* space above and below each section */
+}
+
+
+/* =====================================================================
+   2. BASICS
+   ===================================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0 0 1rem;
+  text-wrap: balance;
+}
+h1 { font-size: clamp(2.4rem, 5vw, 4rem); }
+h2 { font-size: clamp(1.9rem, 3.5vw, 2.6rem); }
+h3 { font-size: 1.25rem; }
+
+p { margin: 0 0 1rem; }
+
+a { color: var(--color-accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+img { max-width: 100%; height: auto; display: block; }
+
+ul { list-style: none; margin: 0; padding: 0; }
+
+::selection { background: rgb(0 210 255 / 0.35); }
+
+
+/* =====================================================================
+   3. LAYOUT HELPERS
+   ===================================================================== */
+
+/* Centers content and keeps it from getting too wide */
+.container {
+  width: min(100% - 3rem, var(--page-width));
+  margin-inline: auto;
+}
+
+/* A normal page band */
+.section {
+  padding-block: var(--section-space);
+  border-bottom: 1px solid var(--color-line);
+}
+.section-alt { background: var(--color-bg-alt); }
+
+/* Heading on the left, link on the right */
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* Graph-paper background, like a drawing sheet */
+.grid-bg {
+  background-color: var(--color-bg);
+  background-image:
+    radial-gradient(ellipse at 85% 0%, rgb(0 210 255 / 0.08), transparent 55%),
+    linear-gradient(to right,  rgb(255 255 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+  background-size: 100% 100%, 48px 48px, 48px 48px;
+  border-bottom: 1px solid var(--color-line);
+}
+
+/* A box with drawing-style corner marks */
+.frame {
+  position: relative;
+  margin: 0;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: rgb(17 20 24 / 0.7);
+}
+.frame::before, .frame::after {        /* the cyan corner marks */
+  content: "";
+  position: absolute;
+  width: 18px; height: 18px;
+  border: 2px solid var(--color-accent);
+}
+.frame::before { top: -1px; left: -1px;  border-right: 0; border-bottom: 0; border-top-left-radius: var(--radius); }
+.frame::after  { bottom: -1px; right: -1px; border-left: 0; border-top: 0; border-bottom-right-radius: var(--radius); }
+
+/* Grey box used where a real photo should go later */
+.image-placeholder {
+  display: grid;
+  place-items: center;
+  min-height: 12rem;
+  border: 1px dashed var(--color-line);
+  border-radius: var(--radius);
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+
+/* =====================================================================
+   4. BUTTONS & LABELS
+   ===================================================================== */
+.button {
+  display: inline-block;
+  padding: 0.8rem 1.4rem;
+  border: 1px solid var(--color-accent);
+  border-radius: 6px;
+  background: var(--color-accent);
+  color: var(--color-bg);
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: background 0.15s, color 0.15s;
+}
+.button:hover { text-decoration: none; background: transparent; color: var(--color-accent); }
+
+.button-outline { background: transparent; color: var(--color-text); border-color: var(--color-line); }
+.button-outline:hover { border-color: var(--color-accent); }
+
+.button-small { padding: 0.45rem 0.9rem; font-size: 0.85rem; }
+
+/* Small cyan label above headings, e.g. "01  SERVICES" */
+.kicker {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: 1rem;
+}
+.kicker span { color: var(--color-muted); margin-right: 0.75rem; }
+
+/* Section numbers (01, 02, ...) on the home page count themselves,
+   so hiding or adding a section never leaves a gap. */
+main { counter-reset: section-number; }
+.kicker .num::before {
+  counter-increment: section-number;
+  content: counter(section-number, decimal-leading-zero);
+}
+.kicker-muted { color: var(--color-muted); }
+
+/* Bigger intro paragraph */
+.lead { font-size: 1.2rem; color: var(--color-muted); max-width: 40rem; }
+
+.text-link { font-family: var(--font-mono); font-size: 0.85rem; }
+
+/* Small outlined pills (industries) */
+.tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.tags li {
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--color-line);
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--color-muted);
+}
+
+
+/* =====================================================================
+   5. HEADER
+   ===================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgb(8 9 11 / 0.85);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--color-line);
+}
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 4.25rem;
+}
+.header-logo img { height: 22px; width: auto; }
+
+.site-nav { display: flex; align-items: center; gap: 1.75rem; }
+.site-nav a:not(.button) {
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.site-nav a:not(.button):hover { color: var(--color-text); text-decoration: none; }
+
+.menu-toggle { display: none; } /* shown on phones, see section 14 */
+
+
+/* =====================================================================
+   6. HERO (top of the home page)
+   ===================================================================== */
+.hero { padding-block: 6rem; }
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 4rem;
+  align-items: center;
+}
+.hero-buttons { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 2rem; }
+
+.hero-logo { padding: 2.5rem 2.5rem 1rem; }
+.hero-logo img { width: 100%; max-width: 360px; margin-inline: auto; }
+
+/* "DWG QS-001 ... REV A" line under the logo */
+.frame-caption {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-line);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  color: var(--color-muted);
+}
+
+
+/* =====================================================================
+   7. CLIENTS (logo strip)
+   ===================================================================== */
+.clients { background: var(--color-bg-alt); border-bottom: 1px solid var(--color-line); padding-block: 2rem; }
+.clients-inner { display: flex; align-items: center; gap: 2.5rem; }
+.clients-inner .kicker { margin: 0; flex-shrink: 0; width: 9rem; }
+.experience-row { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--color-line); }
+
+.client-logos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem 2.25rem;
+}
+.client-logos img {
+  height: 30px;
+  width: auto;
+  max-width: 120px;
+  object-fit: contain;
+  /* Turns every logo light grey so they match the dark page:
+     grayscale -> invert (dark logo becomes light, white background becomes black)
+     -> "screen" blending hides the black background. */
+  filter: grayscale(1) invert(1) contrast(1.4);
+  mix-blend-mode: screen;
+  opacity: 0.75;
+  transition: opacity 0.15s;
+}
+.client-logos img:hover { opacity: 1; }
+
+
+/* =====================================================================
+   8. SERVICES
+   ===================================================================== */
+/* The 1px gaps between boxes show the background colour = thin grid lines */
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  margin-top: 3rem;
+  background: var(--color-line);
+  border: 1px solid var(--color-line);
+}
+.service-grid li { background: var(--color-bg); padding: 2rem; }
+.service-grid li:hover { background: var(--color-card); }
+.service-grid p:last-child { color: var(--color-muted); margin: 0; }
+.service-number { font-family: var(--font-mono); font-size: 0.8rem; color: var(--color-accent); }
+
+.industries-label {
+  margin: 2.5rem 0 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+
+/* =====================================================================
+   9. CASE-STUDY CARDS
+   ===================================================================== */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+.card {
+  background: var(--color-card);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: border-color 0.15s;
+}
+.card:hover { border-color: rgb(0 210 255 / 0.5); }
+.card-link { display: flex; flex-direction: column; height: 100%; color: inherit; }
+.card-link:hover { text-decoration: none; }
+
+.card-image img, .card-image .image-placeholder {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 0;
+  border: 0;
+  background: #fff;   /* CAD screenshots often have a white background */
+}
+
+/* The small "Client / Year" table under the picture */
+.card-meta {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  margin: 0;
+  border-block: 1px solid var(--color-line);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+.card-meta div { padding: 0.6rem 1.25rem; }
+.card-meta div + div { border-left: 1px solid var(--color-line); text-align: right; }
+.card-meta dt { color: var(--color-muted); text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.65rem; }
+.card-meta dd { margin: 0; }
+
+.card-body { padding: 1.25rem; display: flex; flex-direction: column; flex: 1; }
+.card-body p { color: var(--color-muted); font-size: 0.95rem; }
+.card-more { margin-top: auto; font-family: var(--font-mono); font-size: 0.8rem; color: var(--color-accent); }
+
+
+/* =====================================================================
+   10. TESTIMONIALS
+   ===================================================================== */
+.quote-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+.quote-grid li {
+  display: flex;
+  flex-direction: column;
+  padding: 2rem;
+  background: var(--color-card);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+}
+.quote-grid blockquote { margin: 0 0 1.5rem; flex: 1; }
+.quote-grid blockquote::before {   /* big cyan quote mark */
+  content: "\201C";
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 3rem;
+  line-height: 0.8;
+  color: var(--color-accent);
+}
+.quote-name { margin: 0; padding-top: 1rem; border-top: 1px solid var(--color-line); font-weight: 600; }
+.quote-company { margin: 0; color: var(--color-muted); font-size: 0.9rem; }
+
+
+/* =====================================================================
+   11. ABOUT & CONTACT
+   ===================================================================== */
+.about-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+.about-inner p { color: var(--color-muted); }
+.about-inner-text { grid-template-columns: minmax(0, 44rem); }  /* text only, no photo */
+
+.contact-inner { text-align: center; }
+.contact-inner .lead { margin-inline: auto; }
+.contact-email {
+  display: inline-block;
+  margin: 1rem 0 2rem;
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  font-weight: 600;
+  border-bottom: 2px solid var(--color-accent);
+}
+.contact-email:hover { text-decoration: none; color: var(--color-text); }
+.contact-links {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+
+
+/* =====================================================================
+   12. CASE-STUDY PAGE (and other simple page headers)
+   ===================================================================== */
+.page-header, .cs-header { padding-block: 4.5rem; }
+
+.back-link { display: inline-block; margin-bottom: 2rem; font-family: var(--font-mono); font-size: 0.8rem; color: var(--color-muted); }
+
+/* Drawing-style title block with Client / Industry / Year / Services */
+.spec-table {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  margin: 2.5rem 0 0;
+  border: 1px solid var(--color-line);
+  background: var(--color-line);
+  gap: 1px;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+.spec-table div { background: var(--color-bg); padding: 0.75rem 1rem; }
+.spec-table dt { color: var(--color-muted); font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; }
+.spec-table dd { margin: 0; }
+
+.cs-cover { margin-top: 3rem; padding: 0.5rem; }
+.cs-cover img { width: 100%; border-radius: 6px; background: #fff; }
+
+/* Text written in Markdown. Kept narrow so it's easy to read. */
+.prose { max-width: 44rem; margin: 3.5rem auto 0; }
+.prose h2 { font-size: 1.6rem; margin-top: 3rem; }
+.prose h3 { margin-top: 2rem; }
+.prose p, .prose li { color: #c5ccd2; }
+.prose ul { list-style: square; padding-left: 1.25rem; margin-bottom: 1rem; }
+.prose ol { padding-left: 1.25rem; margin-bottom: 1rem; }
+.prose li::marker { color: var(--color-accent); }
+.prose img { margin: 2rem 0; border-radius: var(--radius); border: 1px solid var(--color-line); background: #fff; }
+.prose blockquote { margin: 2rem 0; padding-left: 1.25rem; border-left: 2px solid var(--color-accent); }
+.prose strong { color: var(--color-text); }
+
+.cs-cta {
+  max-width: 44rem;
+  margin: 4rem auto var(--section-space);
+  padding: 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-card);
+}
+.cs-cta p { margin: 0; font-family: var(--font-heading); font-size: 1.3rem; font-weight: 600; }
+
+
+
+/* About page layout */
+.page-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 18rem;
+  gap: 4rem;
+  align-items: start;
+  padding-bottom: var(--section-space);
+}
+.page-body .prose { margin: 3.5rem 0 0; }
+.page-body-text { grid-template-columns: minmax(0, 46rem); }  /* text only, no photo */
+
+/* The three skill lists side by side */
+.skill-columns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--color-line);
+}
+.skill-columns h3 { font-size: 1rem; margin-top: 0; }
+.skill-columns-top { margin-top: 1rem; padding-top: 0; border-top: 0; }
+
+/* Experience / education entries on the About page:
+   a heading, then a line in *italics* with dates, shown small and grey */
+.prose h3 + p > em:only-child {
+  font-style: normal;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--color-muted);
+}
+.prose h3 + p:has(> em:only-child) { margin-top: -0.5rem; }
+.prose h2 { padding-top: 2rem; border-top: 1px solid var(--color-line); }
+.prose > h2:first-child { border-top: 0; padding-top: 0; }
+.skill-columns li { font-size: 0.95rem; }
+.about-inner .button { margin-top: 1rem; }
+
+
+/* "How we work" steps: a row of numbered boxes joined by a line */
+.process-steps {
+  list-style: none;
+  padding: 0;
+  margin: 3rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--color-line);
+  border: 1px solid var(--color-line);
+}
+.process-steps li { background: var(--color-bg); padding: 1.75rem; }
+.process-steps h3 { font-size: 1.1rem; }
+.process-steps p:last-child { color: var(--color-muted); margin: 0; font-size: 0.95rem; }
+
+/* Free 30-minute call box */
+.call-box {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2rem;
+  align-items: center;
+  margin: 2.5rem auto;
+  padding: 2.5rem;
+  max-width: 52rem;
+  text-align: left;
+}
+.call-box h3 { font-size: 1.6rem; }
+.call-steps { margin: 0; padding-left: 1.25rem; color: var(--color-muted); }
+.call-steps li { margin-bottom: 0.25rem; }
+.call-steps li::marker { color: var(--color-accent); font-family: var(--font-mono); }
+.call-actions { text-align: center; }
+.call-note { margin: 0.75rem 0 0; font-size: 0.85rem; color: var(--color-muted); }
+.cs-cta-wrap { padding-bottom: var(--section-space); }
+
+/* =====================================================================
+   13. FOOTER
+   ===================================================================== */
+.site-footer { padding-top: 3rem; background: var(--color-bg); }
+.footer-inner { display: flex; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+.footer-inner img { height: 18px; width: auto; }
+.footer-note { margin-top: 1rem; color: var(--color-muted); font-size: 0.9rem; }
+.footer-nav { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+.footer-nav a { color: var(--color-muted); font-family: var(--font-mono); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.12em; }
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 2.5rem;
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--color-line);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-muted);
+}
+.footer-bottom a { color: var(--color-muted); }
+
+
+/* =====================================================================
+   14. PHONES & TABLETS
+   Everything below only applies on narrower screens.
+   ===================================================================== */
+@media (max-width: 900px) {
+  :root { --section-space: 4rem; }
+  .hero { padding-block: 3.5rem; }
+  .hero-inner, .about-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+  .hero-logo { max-width: 22rem; }
+  .quote-grid { grid-template-columns: 1fr; }
+  .page-body { grid-template-columns: 1fr; gap: 0; }
+  .process-steps { grid-template-columns: 1fr 1fr; }
+  .call-box { grid-template-columns: 1fr; }
+  .call-actions { text-align: left; }
+  .skill-columns { grid-template-columns: 1fr 1fr; }
+  .clients-inner { flex-direction: column; align-items: flex-start; gap: 1.25rem; }
+}
+
+@media (max-width: 700px) {
+  .container { width: min(100% - 2rem, var(--page-width)); }
+  .service-grid { grid-template-columns: 1fr; }
+  .skill-columns { grid-template-columns: 1fr; }
+  .process-steps { grid-template-columns: 1fr; }
+  .site-nav { gap: 1.25rem; }
+  .contact-links { flex-direction: column; gap: 0.5rem; }
+  .footer-bottom { flex-direction: column; gap: 0.5rem; }
+
+  /* Phone menu: a button that opens the links underneath the header */
+  .menu-toggle {
+    display: block;
+    padding: 0.45rem 0.9rem;
+    background: none;
+    border: 1px solid var(--color-line);
+    border-radius: 6px;
+    color: var(--color-text);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    cursor: pointer;
+  }
+  .site-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+    padding: 1.5rem;
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-line);
+  }
+  .site-nav.is-open { display: flex; }
+}
+
+/* Respect people who turned off animations in their system settings */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}

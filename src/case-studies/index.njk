@@ -1,0 +1,23 @@
+---
+layout: base.njk
+title: Case studies
+permalink: /case-studies/
+---
+{# List of ALL case studies. New .md files in this folder appear here automatically. #}
+<section class="page-header grid-bg">
+  <div class="container">
+    <p class="kicker">Case studies</p>
+    <h1>Selected work</h1>
+    <p class="lead">PLACEHOLDER: one line introducing your case studies.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <ul class="card-grid">
+      {% for item in collections.caseStudies %}
+        {% include "case-card.njk" %}
+      {% endfor %}
+    </ul>
+  </div>
+</section>

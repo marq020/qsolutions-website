@@ -1,0 +1,16 @@
+{
+  "name": "qsolutions-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Q SOLUTIONS website (qsolutions.hr). Static site built with Eleventy.",
+  "scripts": {
+    "start": "eleventy --serve",
+    "build": "eleventy",
+    "build:preview": "cross-env PREVIEW=1 eleventy --output=preview"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.2",
+    "cross-env": "^7.0.3"
+  }
+}
