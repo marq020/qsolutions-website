@@ -1,0 +1,22 @@
+---
+layout: base.njk
+---
+{#
+  =====================================================================
+   SIMPLE TEXT PAGE LAYOUT (used by about.md)
+   Title block at the top, then your Markdown text.
+  =====================================================================
+#}
+<section class="page-header grid-bg">
+  <div class="container">
+    <p class="kicker">{{ kicker or title }}</p>
+    <h1>{{ heading or title }}</h1>
+    {% if lead %}<p class="lead">{{ lead }}</p>{% endif %}
+  </div>
+</section>
+
+<div class="container page-body page-body-text">
+  <div class="prose">
+    {{ content | safe }}
+  </div>
+</div>

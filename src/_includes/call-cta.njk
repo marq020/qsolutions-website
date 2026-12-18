@@ -1,0 +1,18 @@
+{#
+  "Free 30-minute call" box. Used on the home page and at the bottom of every case study. The email text that opens when
+  someone clicks the button is set in src/_data/site.json (callSubject, callBody).
+#}
+<div class="call-box frame">
+  <div>
+    <p class="kicker">Free 30-minute call</p>
+    <h3>Let&rsquo;s talk about your project</h3>
+    <ol class="call-steps">
+      <li>Email us 2&ndash;3 time slots that suit you (with your time zone).</li>
+      <li>We pick one and confirm by email.</li>
+    </ol>
+  </div>
+  <div class="call-actions">
+    <a class="button" href="mailto:{{ site.email }}?subject={{ site.callSubject | urlencode }}&amp;body={{ site.callBody | urlencode }}">Request a free call</a>
+    <p class="call-note">or write to <a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+  </div>
+</div>

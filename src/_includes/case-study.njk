@@ -1,0 +1,51 @@
+---
+layout: base.njk
+---
+{#
+  =====================================================================
+   CASE STUDY LAYOUT: used by every file in /src/case-studies/*.md
+   The details at the top of each .md file (title, client, ...) end up
+   here. The text you write below the --- lines becomes {{ content }}.
+  =====================================================================
+#}
+<article class="case-study">
+
+  <!-- Title block -->
+  <header class="cs-header grid-bg">
+    <div class="container">
+      <a href="/case-studies/" class="back-link">&larr; All case studies</a>
+      <p class="kicker">Case study</p>
+      <h1>{{ title }}</h1>
+      {% if summary %}<p class="lead">{{ summary }}</p>{% endif %}
+
+      <!-- The "title block" table, like on a drawing -->
+      <dl class="spec-table">
+        {% if client %}<div><dt>Client</dt><dd>{{ client }}</dd></div>{% endif %}
+        {% if industry %}<div><dt>Industry</dt><dd>{{ industry }}</dd></div>{% endif %}
+        <div><dt>Year</dt><dd>{{ page.date | year }}</dd></div>
+        {% if services %}<div><dt>Services</dt><dd>{{ services | join(", ") }}</dd></div>{% endif %}
+      </dl>
+    </div>
+  </header>
+
+  <!-- Cover image -->
+  {% if cover %}
+  <div class="container">
+    <figure class="cs-cover frame">
+      <img src="{{ cover }}" alt="{{ coverAlt }}">
+    </figure>
+  </div>
+  {% endif %}
+
+  <!-- The text you wrote in the Markdown file -->
+  <div class="container">
+    <div class="prose">
+      {{ content | safe }}
+    </div>
+  </div>
+
+  <!-- Free-call box at the bottom of every case study -->
+  <div class="container cs-cta-wrap">
+    {% include "call-cta.njk" %}
+  </div>
+</article>

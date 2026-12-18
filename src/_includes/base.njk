@@ -1,0 +1,93 @@
+{#
+  =====================================================================
+   BASE LAYOUT: the frame around every page (head, header, footer).
+   Page content gets dropped in where it says {{ content | safe }}.
+  =====================================================================
+#}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {#- Search engines: page title, description and the "official" address of the page -#}
+  {% set pageTitle = (title + " | " + site.name) if title else site.homeTitle %}
+  {% set pageDescription = description or summary or site.description %}
+  <title>{{ pageTitle }}</title>
+  <meta name="description" content="{{ pageDescription }}">
+  <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+
+  {#- How the page looks when shared on LinkedIn etc. -#}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta property="og:title" content="{{ pageTitle }}">
+  <meta property="og:description" content="{{ pageDescription }}">
+  <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+  {% if cover %}<meta property="og:image" content="{{ site.url }}{{ cover }}">{% endif %}
+
+  {#- Business info for Google, home page only -#}
+  {% if page.url == "/" %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "{{ site.name }}",
+    "url": "{{ site.url }}",
+    "email": "{{ site.email }}",
+    "description": "{{ site.description }}",
+    "address": { "@type": "PostalAddress", "addressCountry": "HR" },
+    "sameAs": [{% if site.linkedin %}"{{ site.linkedin }}"{% endif %}{% if site.linkedin and site.upwork %}, {% endif %}{% if site.upwork %}"{{ site.upwork }}"{% endif %}]
+  }
+  </script>
+  {% endif %}
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/fonts.css">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="header-logo">
+        <img src="/assets/img/logo-horizontal.svg" alt="{{ site.name }}" width="190" height="24">
+      </a>
+
+      <!-- Menu button: only visible on phones -->
+      <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+
+      <nav id="site-nav" class="site-nav">
+        <a href="/#services">Services</a>
+        {% if site.showCaseStudies %}<a href="/case-studies/">Case studies</a>{% endif %}
+        <a href="/about/">About</a>
+        <a href="/#contact" class="button button-small">Free call</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    {{ content | safe }}
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <img src="/assets/img/logo-horizontal.svg" alt="{{ site.name }}" width="160" height="20">
+        <p class="footer-note">{{ site.legal }}</p>
+      </div>
+      <nav class="footer-nav">
+        <a href="/#services">Services</a>
+        {% if site.showCaseStudies %}<a href="/case-studies/">Case studies</a>{% endif %}
+        <a href="/about/">About</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <span>&copy; {% year %} {{ site.name }}</span>
+      <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+    </div>
+  </footer>
+
+  <script src="/assets/js/menu.js"></script>
+</body>
+</html>

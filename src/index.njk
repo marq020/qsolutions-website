@@ -1,0 +1,174 @@
+---
+layout: base.njk
+---
+{#
+  =====================================================================
+   HOME PAGE
+   Each <section> below is one band of the page, top to bottom.
+   Lists (serviceList, industries, clients, testimonials) come from /src/_data/*.json,
+   so you can edit those without touching this file.
+  =====================================================================
+#}
+
+<!-- ============ HERO ============ -->
+<section class="hero grid-bg">
+  <div class="container hero-inner">
+    <div class="hero-text">
+      <p class="kicker">Mechanical engineering services</p>
+      <h1>{{ site.tagline }}</h1>
+      <p class="lead">
+        Mechanical engineering services provider based in Croatia. We specialize in
+        precision engineering, R&amp;D, and product design, with a strong focus on DFM and DFA.
+      </p>
+      <div class="hero-buttons">
+        <a href="#contact" class="button">Book a free 30-min call</a>
+        {% if site.showCaseStudies %}<a href="/case-studies/" class="button button-outline">See case studies</a>{% endif %}
+      </div>
+    </div>
+
+    <!-- Logo inside a "drawing frame" -->
+    <figure class="hero-logo frame">
+      <img src="/assets/img/logo-stacked.svg" alt="" width="360" height="360">
+      <figcaption class="frame-caption">
+        <span>DWG QS-001</span><span>REV A</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ CLIENTS ============ -->
+<!-- Clients = companies that hired Q SOLUTIONS (src/_data/clients.json).
+     Experience from = places Marko worked as an employee (src/_data/experience.json).
+     Kept apart on purpose so nobody reads an employer as a client. -->
+<section class="clients" aria-label="Clients and experience">
+  <div class="container">
+    <div class="clients-inner">
+      <p class="kicker kicker-muted">Clients</p>
+      <ul class="client-logos">
+        {% for client in clients %}
+          <li><img src="/assets/img/clients/{{ client.logo }}" alt="{{ client.name }}" title="{{ client.name }}" loading="lazy"></li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div class="clients-inner experience-row">
+      <p class="kicker kicker-muted">Experience from</p>
+      <ul class="client-logos">
+        {% for company in experience %}
+          <li><img src="/assets/img/clients/{{ company.logo }}" alt="{{ company.name }}" title="{{ company.name }} (previous employer)" loading="lazy"></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section id="services" class="section">
+  <div class="container">
+    <p class="kicker"><span class="num"></span> Services</p>
+    <h2>What we do</h2>
+    <ul class="service-grid">
+      {% for service in serviceList %}
+        <li>
+          <p class="service-number">{{ loop.index | pad }}</p>
+          <h3>{{ service.title }}</h3>
+          <p>{{ service.text }}</p>
+        </li>
+      {% endfor %}
+    </ul>
+
+    <p class="industries-label">Industries</p>
+    <ul class="tags">
+      {% for industry in industries %}<li>{{ industry }}</li>{% endfor %}
+    </ul>
+  </div>
+</section>
+
+{# Hidden while "showCaseStudies" is false in src/_data/site.json #}
+{% if site.showCaseStudies %}
+<!-- ============ CASE STUDIES (latest 3) ============ -->
+<section id="work" class="section section-alt">
+  <div class="container">
+    <p class="kicker"><span class="num"></span> Case studies</p>
+    <div class="section-head">
+      <h2>Selected work</h2>
+      <a href="/case-studies/" class="text-link">All case studies &rarr;</a>
+    </div>
+    <ul class="card-grid">
+      {% for item in collections.caseStudies | limit(3) %}
+        {% include "case-card.njk" %}
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}
+
+<!-- ============ HOW WE WORK ============ -->
+<!-- Steps come from src/_data/process.json -->
+<section id="process" class="section">
+  <div class="container">
+    <p class="kicker"><span class="num"></span> How we work</p>
+    <h2>From first call to handover</h2>
+    <ol class="process-steps">
+      {% for step in process %}
+        <li>
+          <p class="service-number">{{ loop.index | pad }}</p>
+          <h3>{{ step.title }}</h3>
+          <p>{{ step.text }}</p>
+        </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section id="testimonials" class="section section-alt">
+  <div class="container">
+    <p class="kicker"><span class="num"></span> Testimonials</p>
+    <h2>What others have to say</h2>
+    <ul class="quote-grid">
+      {% for t in testimonials %}
+        <li>
+          <blockquote>{{ t.quote }}</blockquote>
+          <p class="quote-name">{{ t.name }}</p>
+          <p class="quote-company">{{ t.company }}</p>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<!-- Short version here; the full story is on the About page (src/about.md) -->
+<section id="about" class="section">
+  <div class="container about-inner about-inner-text">
+    <div>
+      <p class="kicker"><span class="num"></span> About</p>
+      <h2>About Q SOLUTIONS</h2>
+      <p>
+        Q SOLUTIONS is a Croatian-based engineering services provider specializing in
+        precision engineering, R&amp;D, and product design, with a strong focus on DFM and DFA.
+      </p>
+      <p>
+        From medical devices to industrial automation, Q SOLUTIONS provides hands-on expertise
+        in mechanical design, embedded systems, prototyping, and problem-solving. Whether
+        developing a new product or refining an existing one, our goal is to deliver
+        high-quality, innovative, and production-ready solutions.
+      </p>
+      <a href="/about/" class="button button-outline">More about Marko &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact" class="section section-alt">
+  <div class="container contact-inner">
+    <p class="kicker"><span class="num"></span> Contact</p>
+    <h2>Have an idea? Let&rsquo;s solve it together.</h2>
+    {% include "call-cta.njk" %}
+    <ul class="contact-links">
+      {% if site.linkedin %}<li><a href="{{ site.linkedin }}" target="_blank" rel="noopener">LinkedIn &nearr;</a></li>{% endif %}
+      {% if site.upwork %}<li><a href="{{ site.upwork }}" target="_blank" rel="noopener">Upwork &nearr;</a></li>{% endif %}
+      <li>Based in {{ site.location }}</li>
+    </ul>
+  </div>
+</section>
